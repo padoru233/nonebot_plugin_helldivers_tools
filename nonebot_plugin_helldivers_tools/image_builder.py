@@ -11,7 +11,7 @@ data_path = os.path.join(basic_path, "data")
 
 
 def create_image(selected_equipment):
-    new_img = Image.new('RGBA', (800, 500), (0, 0, 0, 1000))
+    new_img = Image.new('RGBA', (800, 500), (0, 0, 0, 255))
     logo_path = img_path + "/super earth.png"
     logo = Image.open(logo_path)
     new_img = image_paste(logo, new_img, (682, 20))
@@ -28,7 +28,7 @@ def create_image(selected_equipment):
         icon = icon.resize((100, 100))
         new_img = image_paste(icon, new_img, (20, pos_horizon))
         draw.text((140, pos_horizon + 5), '战备名称：', fill='white', font=ch_text_font)
-        draw.text((140, pos_horizon + 50), f'{name} - ({alias})', fill='white', font=ch_text_font)
+        draw.text((140, pos_horizon + 50), f'{name} - ({alias})' if alias else name, fill='white', font=ch_text_font)
         pos_horizon += 120
 
     b_io = BytesIO()
@@ -43,3 +43,22 @@ def image_paste(paste_image, under_image, pos):
     else:
         under_image.paste(paste_image, pos)
     return under_image
+
+
+def create_prompt(combinations):
+    canvas = Image.new("RGB", (750, 485), "#111820")
+    draw = ImageDraw.Draw(canvas)
+    font = ImageFont.truetype(os.path.join(data_path, "font/msyh.ttc"), 26)
+    draw.text((28, 18), "随机战备 · 选择抽取规则", font=font, fill="#ffe34d")
+    names = {"red": "红", "blue": "蓝", "green": "绿"}
+    options = ["纯随机"] + [
+        " / ".join(f"{count}{names[color]}" for color, count in rule.items())
+        for rule in combinations.values()
+    ]
+    for index, label in enumerate(options):
+        col, row = divmod(index, 6)
+        draw.text((28 + col * 350, 85 + row * 48), f"{index + 1:02}   {label}", font=font)
+    draw.text((28, 410), "回复编号抽取四项战备，回复 0 退出。", font=font, fill="#ffe34d")
+    output = BytesIO()
+    canvas.save(output, format="PNG")
+    return output.getvalue()

@@ -796,5 +796,68 @@
       "飞鹰集束"
     ],
     "backpack": 0
+  },
+  {
+    "name": "飞鹰毒气空袭",
+    "path": "img/helldivers/飞鹰毒气空袭.png",
+    "type": "red",
+    "alias": [
+      "Eagle Gas Airstrike"
+    ],
+    "backpack": 0
+  },
+  {
+    "name": "40-K 热熔枪",
+    "path": "img/helldivers/40-K 热熔枪.png",
+    "type": "blue",
+    "alias": [
+      "Meltagun"
+    ],
+    "backpack": 0
+  },
+  {
+    "name": "AMW-20 巅峰",
+    "path": "img/helldivers/AMW-20 巅峰.png",
+    "type": "blue",
+    "alias": [
+      "Apex"
+    ],
+    "backpack": 1
+  },
+  {
+    "name": "LAS-44 新星",
+    "path": "img/helldivers/LAS-44 新星.png",
+    "type": "blue",
+    "alias": [
+      "Nova"
+    ],
+    "backpack": 0
+  },
+  {
+    "name": "TD-110 大漩涡",
+    "path": "img/helldivers/TD-110 大漩涡.png",
+    "type": "blue",
+    "alias": [
+      "Maelstrom"
+    ],
+    "backpack": 0
+  },
+  {
+    "name": "M-103 补给侦察车",
+    "path": "img/helldivers/M-103 补给侦察车.png",
+    "type": "blue",
+    "alias": [
+      "Supply FRV"
+    ],
+    "backpack": 0
+  },
+  {
+    "name": "M-104 焚烧侦察车",
+    "path": "img/helldivers/M-104 焚烧侦察车.png",
+    "type": "blue",
+    "alias": [
+      "Incinerator FRV"
+    ],
+    "backpack": 0
   }
 ]
